@@ -146,6 +146,6 @@ Review `flake.lock`, then use the appropriate switch command when activation is 
 
 - Home-manager sets `backupFileExtension = "backup"` on all three hosts; existing conflicting files may be moved to `<path>.backup` during activation.
 - Do not edit generated `hardware-configuration.nix` files.
-- Do not commit secrets, private keys, or age-encrypted files.
+- Track SOPS-encrypted secret files and SSH public keys. Keep plaintext secrets and private decryption keys outside Git.
 - Keep runtime logs, sessions, caches, and generated host links out of Git. `result`, `result-*`, `*.backup`, Python bytecode, and `*.logs` are ignored.
 - Many live links and the Ly animation path assume the checkout is at `~/nix-dots` (Ly uses `/home/martin/nix-dots` explicitly). Changing the checkout location requires updating those paths too.
