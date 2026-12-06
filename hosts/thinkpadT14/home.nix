@@ -27,6 +27,7 @@
 
         ../../home/applications/kitty/kitty.nix
         ../../home/applications/zathura/zathura.nix
+        ../../home/applications/loupe/loupe.nix
 
         ../../home/applications/codex/codex.nix
         ../../home/applications/opencode/opencode.nix
