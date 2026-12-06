@@ -4,7 +4,7 @@
     environment.systemPackages = [ pkgs.cifs-utils ];
     # NOTE: /etc/nixos/smb-secrets must be mode 600 and owned by root.
     fileSystems."/home/martin/Tank" = {
-        device = "//openmediavault/Data";
+        device = "//192.168.50.15/Data";
         fsType = "cifs";
         options =
             let
