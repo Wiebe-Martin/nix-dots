@@ -9,6 +9,7 @@
 {
     imports = [
         ../../home/common.nix
+        ../../home/services/rclone-drive.nix
 
         ../../home/themes/theme/gruvbox.nix
 
@@ -51,6 +52,7 @@
         adw-gtk3
         jdk
         ffmpeg
+        rclone
 
         freerdp
         rpi-imager
