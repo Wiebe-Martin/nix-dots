@@ -8,7 +8,7 @@
 
         icons.package = pkgs.papirus-icon-theme.override { color = "yellow"; };
 
-        image = ../../../walls/glt_gruvbox.png;
+        image = ../../../walls/rocket-launch.jpg;
 
         cursor = {
             name = "everforest-cursors";
