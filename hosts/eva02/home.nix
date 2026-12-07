@@ -66,7 +66,7 @@
         teamviewer
         t3code
         chatgpt
-        antigravity-ide
+        antigravity-hub
         qbittorrent
         chatgpt
 
