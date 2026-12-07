@@ -27,7 +27,10 @@
         ../../modules/misc/smb.nix
     ];
 
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+    fileSystems."/".options = [
+        "compress=zstd"
+        "noatime"
+    ];
 
     networking.hostName = "eva02";
 
@@ -39,6 +42,7 @@
     };
 
     services = {
+        btrfs.autoScrub.enable = true;
         openssh = {
             enable = true;
             settings = {
@@ -58,7 +62,7 @@
     programs.steam = {
         enable = true;
     };
-    # programs.gamemode.enable = true;
+    programs.gamemode.enable = true;
     # programs = {
     #     gamescope = {
     #         enable = true;

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
     systemd.user.services.rclone-gdrive = {
@@ -24,7 +24,7 @@
                   --vfs-read-ahead 128M \
                   --buffer-size 32M \
                   --dir-cache-time 12h \
-                  --poll-interval 15s \
+                  --poll-interval ${if config.my.host.isLaptop then "5m" else "15s"} \
                   --drive-pacer-min-sleep 10ms \
                   --drive-pacer-burst 200
             '';

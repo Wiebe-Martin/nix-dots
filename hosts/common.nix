@@ -6,10 +6,12 @@
 }:
 
 {
+    imports = [
+        ../modules/misc/zram.nix
+    ];
+
     nix.settings = {
-        substituters = [ "https://hyprland.cachix.org" ];
-        trusted-substituters = [ "https://hyprland.cachix.org" ];
-        trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
+        auto-optimise-store = true;
         experimental-features = [
             "nix-command"
             "flakes"
@@ -21,6 +23,11 @@
         clean.enable = true;
         clean.extraArgs = "--keep-since 4d --keep 3";
         flake = "${config.users.users.martin.home}/nix-dots";
+    };
+
+    programs.localsend = {
+        enable = true;
+        openFirewall = true;
     };
 
     environment.pathsToLink = [
@@ -49,14 +56,9 @@
         };
     };
 
-    networking.firewall = {
-        enable = true;
-        allowedTCPPorts = [
-            80
-            443
-            53317
-        ];
-    };
+    networking.firewall.enable = true;
+
+    services.earlyoom.enable = true;
 
     nixpkgs.config.allowUnfree = true;
 

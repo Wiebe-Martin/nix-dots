@@ -14,10 +14,15 @@ in
     home.packages = with pkgs; [
         grim
         slurp
-        swappy
         cliphist
         grimblast
+        wl-clipboard
+        playerctl
     ];
+
+    home.sessionVariables = {
+        NIXOS_OZONE_WL = "1";
+    };
 
     xdg.configFile."hypr" = {
         source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-dots/home/applications/hyprland/config";

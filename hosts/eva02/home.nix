@@ -30,6 +30,7 @@
 
         ../../home/applications/opencode/opencode.nix
         ../../home/applications/codex/codex.nix
+        ../../home/applications/btop/btop.nix
         ../../home/applications/herdr/herdr.nix
 
         # ../../home/applications/qutebrowser/qutebrowser.nix
@@ -39,13 +40,8 @@
     ];
 
     home.packages = with pkgs; [
-        nerd-fonts.caskaydia-cove
-        nerd-fonts.caskaydia-mono
-
-        localsend
         proton-vpn
         fastfetch
-        btop
         sqlit-tui
         xdg-utils
         yaru-theme
@@ -68,9 +64,7 @@
         chatgpt
         antigravity-hub
         qbittorrent
-        chatgpt
 
-        herdr
         antigravity-cli
         antigravity-acp
 

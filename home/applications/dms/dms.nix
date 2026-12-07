@@ -27,9 +27,9 @@
         managePluginSettings = true;
 
         plugins = {
-            dankscale.enable = true;
-            tlpControl.enable = true;
-            tlpPowerProfile.enable = true;
+            dankscale.enable = config.my.host.isLaptop;
+            tlpControl.enable = config.my.host.isLaptop;
+            tlpPowerProfile.enable = config.my.host.isLaptop;
             emojiLauncher.enable = true;
         };
 

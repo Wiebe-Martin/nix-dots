@@ -22,10 +22,6 @@
             url = "github:nix-community/nixvim";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        noctalia = {
-            url = "github:noctalia-dev/noctalia";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
         stylix = {
             url = "github:danth/stylix";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -47,92 +43,45 @@
             ...
         }:
         let
-            forAllSystems = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
+            system = "x86_64-linux";
+            mkHost =
+                dir:
+                nixpkgs.lib.nixosSystem {
+                    inherit system;
+                    specialArgs = {
+                        inherit inputs;
+                    };
+                    modules = [
+                        ./hosts/${dir}/configuration.nix
+
+                        home-manager.nixosModules.home-manager
+                        {
+                            home-manager = {
+                                useGlobalPkgs = true;
+                                useUserPackages = true;
+                                extraSpecialArgs = {
+                                    inherit inputs;
+                                };
+                                backupFileExtension = "backup";
+                                users.martin = {
+                                    imports = [
+                                        ./hosts/${dir}/home.nix
+                                        ./home/options.nix
+                                        ./hosts/${dir}/options.nix
+                                    ];
+                                };
+                            };
+                        }
+                    ];
+                };
         in
         {
-            nixosConfigurations."thinkpadt14" = nixpkgs.lib.nixosSystem {
-                system = "x86_64-linux";
-                specialArgs = {
-                    inherit inputs;
-                };
-                modules = [
-                    ./hosts/thinkpadT14/configuration.nix
+            formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
 
-                    home-manager.nixosModules.home-manager
-                    {
-                        home-manager = {
-                            useGlobalPkgs = true;
-                            useUserPackages = true;
-                            extraSpecialArgs = {
-                                inherit inputs;
-                            };
-                            backupFileExtension = "backup";
-                            users.martin = {
-                                imports = [
-                                    ./hosts/thinkpadT14/home.nix
-                                    ./home/options.nix
-                                    ./hosts/thinkpadT14/options.nix
-                                ];
-                            };
-                        };
-                    }
-                ];
-            };
-            nixosConfigurations."eva02" = nixpkgs.lib.nixosSystem {
-                system = "x86_64-linux";
-                specialArgs = {
-                    inherit inputs;
-                };
-                modules = [
-                    ./hosts/eva02/configuration.nix
-
-                    home-manager.nixosModules.home-manager
-                    {
-                        home-manager = {
-                            useGlobalPkgs = true;
-                            useUserPackages = true;
-                            extraSpecialArgs = {
-                                inherit inputs;
-                            };
-                            backupFileExtension = "backup";
-                            users.martin = {
-                                imports = [
-                                    ./hosts/eva02/home.nix
-                                    ./home/options.nix
-                                    ./hosts/eva02/options.nix
-                                ];
-                            };
-                        };
-                    }
-                ];
-            };
-            nixosConfigurations."wsl" = nixpkgs.lib.nixosSystem {
-                system = "x86_64-linux";
-                specialArgs = {
-                    inherit inputs;
-                };
-                modules = [
-                    ./hosts/wsl/configuration.nix
-
-                    home-manager.nixosModules.home-manager
-                    {
-                        home-manager = {
-                            useGlobalPkgs = true;
-                            useUserPackages = true;
-                            extraSpecialArgs = {
-                                inherit inputs;
-                            };
-                            backupFileExtension = "backup";
-                            users.martin = {
-                                imports = [
-                                    ./hosts/wsl/home.nix
-                                    ./home/options.nix
-                                    ./hosts/wsl/options.nix
-                                ];
-                            };
-                        };
-                    }
-                ];
+            nixosConfigurations = {
+                "thinkpadt14" = mkHost "thinkpadT14";
+                "eva02" = mkHost "eva02";
+                "wsl" = mkHost "wsl";
             };
         };
 }
