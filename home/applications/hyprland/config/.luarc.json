@@ -1,1 +1,8 @@
-/nix/store/91fihyikyhnkifi6zdwqnrm3lls693p4-home-manager-files/.config/hypr/.luarc.json
+{
+  "workspace": {
+    "library": ["/home/martin/nix-dots/home/hyprland/config"]
+  },
+  "diagnostics": {
+    "globals": ["hl"]
+  }
+}
