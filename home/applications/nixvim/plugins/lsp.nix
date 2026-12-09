@@ -58,9 +58,7 @@
                             enabled = true;
                             memory = true;
                             fuzzy = false;
-                            projectRoot.__raw = ''
-                                vim.fn.getcwd();
-                            '';
+                            projectRoot.__raw = "vim.fn.getcwd()";
                             maxFiles = 1000;
                         };
                     };
@@ -119,7 +117,7 @@
             end
 
             -- Inline hints
-            if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlineCompletion, bufnr) then
+            if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlineCompletion, event.buf) then
                 vim.lsp.inline_completion.enable(true, { bufnr = event.buf })
                 vim.keymap.set(
                   'i',

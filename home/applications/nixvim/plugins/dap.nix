@@ -45,7 +45,7 @@
         {
             mode = "n";
             key = "<leader>dB";
-            action = "\n        <cmd>lua require('dap').set_breakpoint(vim.fn.input('Breakpoint condition: '))<cr>\n      ";
+            action = "<cmd>lua require('dap').set_breakpoint(vim.fn.input('Breakpoint condition: '))<cr>";
             options = {
                 silent = true;
                 desc = "Breakpoint Condition";
@@ -72,7 +72,17 @@
         {
             mode = "n";
             key = "<leader>da";
-            action = "<cmd>lua require('dap').continue({ before = get_args })<cr>";
+            action.__raw = ''
+                function()
+                    local args_str = vim.fn.input("Arguments: ")
+                    local args = args_str ~= "" and vim.split(args_str, " +") or {}
+                    require("dap").continue({
+                        before = function(config)
+                            return vim.tbl_extend("force", config, { args = args })
+                        end,
+                    })
+                end
+            '';
             options = {
                 silent = true;
                 desc = "Run with Args";
@@ -108,7 +118,7 @@
         {
             mode = "n";
             key = "<leader>dj";
-            action = "\n        <cmd>lua require('dap').down()<cr>\n      ";
+            action = "<cmd>lua require('dap').down()<cr>";
             options = {
                 silent = true;
                 desc = "Down";

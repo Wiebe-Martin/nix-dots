@@ -72,7 +72,7 @@
       # UI and Behavior
       DisplayMenuBar = "never";
       DontCheckDefaultBrowser = true;
-      DefaultDownloadDirectory = "~/Downloads";
+      DefaultDownloadDirectory = "${config.home.homeDirectory}/Downloads";
 
       # Extensions
       ExtensionSettings =

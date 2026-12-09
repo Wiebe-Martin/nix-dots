@@ -31,4 +31,14 @@
     enable = true;
 
     nixpkgs.useGlobalPackages = true;
+
+    extraPackages = with pkgs; [
+        ghostscript
+        stylua
+        black
+        prettier
+        shfmt
+        clang-tools
+        gotools
+    ];
 }

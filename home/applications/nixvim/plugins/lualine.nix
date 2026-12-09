@@ -25,10 +25,6 @@ in
                     left = "";
                     right = "";
                 };
-                disabled_filetypes = {
-                    __unkeyed-1 = "alpha";
-                    __unkeyed-2 = "neo-tree";
-                };
                 always_divide_middle = true;
             };
             sections = {
@@ -115,7 +111,7 @@ in
                 lualine_z = [ ];
             };
             tabline = { };
-            extensions = [ "fugitive" ];
+            extensions = [ "oil" ];
         };
     };
 }

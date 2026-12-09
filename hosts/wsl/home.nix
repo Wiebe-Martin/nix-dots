@@ -21,10 +21,22 @@
 
         ../../home/applications/opencode/opencode.nix
         ../../home/applications/btop/btop.nix
+        ../../home/applications/fastfetch/fastfetch.nix
     ];
 
+    stylix = {
+        autoEnable = false;
+        icons.enable = lib.mkForce false;
+        targets = {
+            bat.enable = true;
+            btop.enable = true;
+            fzf.enable = true;
+            opencode.enable = true;
+            starship.enable = true;
+        };
+    };
+
     home.packages = with pkgs; [
-        fastfetch
         sqlit-tui
         jdk
         ffmpeg

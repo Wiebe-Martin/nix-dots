@@ -30,8 +30,14 @@
 
         ../../home/applications/opencode/opencode.nix
         ../../home/applications/codex/codex.nix
+        ../../home/applications/antigravity-cli/antigravity-cli.nix
+        ../../home/applications/t3code/t3code.nix
         ../../home/applications/btop/btop.nix
+        ../../home/applications/fastfetch/fastfetch.nix
         ../../home/applications/herdr/herdr.nix
+        ../../home/applications/vesktop/vesktop.nix
+        ../../home/applications/beets/beets.nix
+        ../../home/applications/gallery-dl/gallery-dl.nix
 
         # ../../home/applications/qutebrowser/qutebrowser.nix
         ../../home/applications/firefox/firefox.nix
@@ -41,14 +47,11 @@
 
     home.packages = with pkgs; [
         proton-vpn
-        fastfetch
         sqlit-tui
         xdg-utils
         yaru-theme
-        adw-gtk3
         jdk
         ffmpeg
-        rclone
 
         heroic
         jellyfin-desktop
@@ -57,24 +60,15 @@
         eden
         lunar-client
         prismlauncher
-        vesktop
         gimp
         teamviewer
-        t3code
         chatgpt
         antigravity-hub
         qbittorrent
 
-        antigravity-cli
-        antigravity-acp
-
         pnpm_12
         nodejs_26
     ];
-
-    home.sessionVariables = {
-        TERMINAL = "kitty";
-    };
 
     home.pointerCursor.enable = true;
 }

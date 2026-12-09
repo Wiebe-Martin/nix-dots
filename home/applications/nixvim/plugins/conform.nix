@@ -5,7 +5,7 @@
     enable = true;
     settings = {
       notify_on_error = false;
-      format_on_save = ''
+      format_on_save.__raw = ''
         function(bufnr)
             local disable_filetypes = { c = true, cpp = true }
             if disable_filetypes[vim.bo[bufnr].filetype] then
@@ -27,10 +27,7 @@
         json = [ "prettier" ];
         yaml = [ "prettier" ];
         markdown = [ "prettier" ];
-        python = [
-          "black"
-          "ruff_format"
-        ];
+        python = [ "black" ];
         sh = [ "shfmt" ];
         go = [ "goimports" ];
         c = [ "clang_format" ];

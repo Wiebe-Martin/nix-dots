@@ -1,8 +1,12 @@
-{ config, pkgs, ... }:
-
 {
     programs.git = {
         enable = true;
+        ignores = [
+            ".mypy_cache/"
+            ".ropeproject/"
+            "*.backup"
+            ".DS_Store"
+        ];
         settings = {
             user = {
                 name = "Martin Wiebe";
@@ -15,6 +19,23 @@
             pull = {
                 rebase = true;
             };
+            fetch = {
+                prune = true;
+            };
+            diff = {
+                algorithm = "histogram";
+            };
+            merge = {
+                conflictStyle = "zdiff3";
+            };
+            rerere = {
+                enabled = true;
+            };
         };
+    };
+
+    programs.delta = {
+        enable = true;
+        enableGitIntegration = true;
     };
 }

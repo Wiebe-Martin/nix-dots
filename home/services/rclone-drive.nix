@@ -1,9 +1,14 @@
 { config, pkgs, ... }:
 
 {
+    home.packages = [
+        pkgs.rclone
+    ];
+
     systemd.user.services.rclone-gdrive = {
         Unit = {
             Description = "Mount Google Drive (rclone)";
+            Wants = [ "network-online.target" ];
             After = [ "network-online.target" ];
         };
 

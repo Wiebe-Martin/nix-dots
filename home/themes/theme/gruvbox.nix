@@ -9,12 +9,6 @@
         icons.package = pkgs.papirus-icon-theme.override { color = "yellow"; };
 
         image = ../../../walls/rocket-launch.jpg;
-
-        cursor = {
-            name = "everforest-cursors";
-            package = pkgs.everforest-cursors;
-            size = 16;
-        };
     };
 
     programs.nixvim.colorschemes.gruvbox-material = {

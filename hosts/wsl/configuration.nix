@@ -31,6 +31,10 @@
         flake = "${config.users.users.martin.home}/nix-dots";
     };
 
+    environment.pathsToLink = [
+        "/share/zsh"
+    ];
+
     environment.systemPackages = with pkgs; [
         git
         vim

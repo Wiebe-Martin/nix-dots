@@ -1,9 +1,1 @@
-require("hyprland/animations")
-require("hyprland/appearance")
-require("hyprland/autostart")
-require("hyprland/env")
-require("hyprland/input")
-require("hyprland/keybind")
-require("hyprland/monitor")
-require("hyprland/rules")
-require("hyprland/workspaces")
+/nix/store/91fihyikyhnkifi6zdwqnrm3lls693p4-home-manager-files/.config/hypr/hyprland.lua

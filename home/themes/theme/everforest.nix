@@ -9,11 +9,15 @@
         icons.package = pkgs.papirus-icon-theme.override { color = "green"; };
 
         image = ../../../walls/glt_gruvbox.png;
+    };
 
-        cursor = {
-            name = "everforest-cursors";
-            package = pkgs.everforest-cursors;
-            size = 16;
+    programs.nixvim.colorschemes.everforest = {
+        enable = true;
+
+        settings = {
+            background = "hard";
+            enable_italic = 1;
+            transparent_background = 2;
         };
     };
 }

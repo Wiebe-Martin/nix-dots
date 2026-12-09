@@ -68,9 +68,7 @@
                 source = "if_many";
             };
             underline = {
-                severity.__raw = ''
-                    vim.diagnostic.severity.ERROR,
-                '';
+                severity.__raw = "vim.diagnostic.severity.ERROR";
             };
         };
     };

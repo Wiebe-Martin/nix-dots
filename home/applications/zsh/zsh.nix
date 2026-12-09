@@ -1,10 +1,18 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   programs.zsh = {
     enable = true;
+    dotDir = config.home.homeDirectory;
     autosuggestion.enable = true;
     enableCompletion = true;
+    syntaxHighlighting.enable = true;
+    defaultKeymap = "emacs";
 
     shellAliases = {
       cat = "bat";
@@ -13,46 +21,11 @@
       nvi = "nvim";
     };
 
-    plugins = with pkgs; [
+    plugins = [
       {
-        name = "zsh-users/zsh-syntax-highlighting";
-        src = fetchFromGitHub {
-          owner = "zsh-users";
-          repo = "zsh-syntax-highlighting";
-          tag = "0.8.0";
-          sha256 = "iJdWopZwHpSyYl5/FQXEW7gl/SrKaYDEtTH9cGP7iPo=";
-        };
-        file = "zsh-syntax-highlighting.zsh";
-      }
-      # {
-      #     name = "zsh-users/zsh-completions";
-      #     src = fetchFromGitHub {
-      #         owner = "zsh-users";
-      #         repo = "zsh-completions";
-      #         tag = "0.36.0";
-      #         sha256 = "XCSC7DyhfnxzKjtbdsu7/pyw8eoVLPdthEoFZ8rBAyo=";
-      #     };
-      #     file = "zsh-completions.plugin.zsh";
-      # }
-      # {
-      #     name = "zsh-users/zsh-autosuggestions";
-      #     src = fetchFromGitHub {
-      #         owner = "zsh-users";
-      #         repo = "zsh-autosuggestions";
-      #         tag = "v0.7.1";
-      #         sha256 = "vpTyYq9ZgfgdDsWzjxVAE7FZH4MALMNZIFyEOBLm5Qo=";
-      #     };
-      #     file = "zsh-autosuggestions.zsh";
-      # }
-      {
-        name = "Aloxaf/fzf-tab";
-        src = fetchFromGitHub {
-          owner = "Aloxaf";
-          repo = "fzf-tab";
-          tag = "v1.3.0";
-          sha256 = "8atbysoOyCBW2OYKmdc91x9V/Mk3eyg3hvzvhJpQ32w=";
-        };
-        file = "fzf-tab.zsh";
+        name = "fzf-tab";
+        src = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
+        file = "fzf-tab.plugin.zsh";
       }
     ];
 
@@ -75,18 +48,19 @@
       zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
       zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
-      bindkey -e
       bindkey '^p' history-search-backward
       bindkey '^n' history-search-forward
       bindkey '^[w' kill-region
       bindkey '^Y' forward-char
       bindkey -r '^F'
       bindkey -s '^f' 'tmux-sessionizer\n'
+    ''
+    + lib.optionalString config.programs.herdr.enable ''
       bindkey -s '^h' 'herdr-sessionizer\n'
-
-      export PATH=$HOME/.local/bin:$PATH
     '';
   };
+
+  home.sessionPath = [ "$HOME/.local/bin" ];
 
   home.file.".local/bin".source = ../../../scripts;
 

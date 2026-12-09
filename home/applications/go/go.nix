@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
     home.packages = with pkgs; [
@@ -10,8 +10,8 @@
     programs.go = {
         enable = true;
 
-        packages = {
-
+        env = {
+            GOPATH = "${config.xdg.dataHome}/go";
         };
     };
 }

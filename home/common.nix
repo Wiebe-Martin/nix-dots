@@ -13,9 +13,10 @@
     home.username = "martin";
     home.stateVersion = "25.11";
 
+    xdg.enable = true;
+
     home.sessionVariables = {
         EDITOR = "nvim";
-        XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
     };
 
     programs.home-manager.enable = true;

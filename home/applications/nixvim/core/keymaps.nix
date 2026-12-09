@@ -151,36 +151,6 @@ in
             options = opts;
         } # close current split window
 
-        # Navigate between splits
-
-        {
-            mode = "n";
-            key = "<M-k>";
-            action = ":wincmd k<CR>";
-            options = opts;
-        }
-
-        {
-            mode = "n";
-            key = "<M-j>";
-            action = ":wincmd j<CR>";
-            options = opts;
-        }
-
-        {
-            mode = "n";
-            key = "<M-h>";
-            action = ":wincmd h<CR>";
-            options = opts;
-        }
-
-        {
-            mode = "n";
-            key = "<M-l>";
-            action = ":wincmd l<CR>";
-            options = opts;
-        }
-
         # Decrease vertical split width
         {
             mode = "n";
@@ -201,7 +171,7 @@ in
         {
             mode = "t";
             key = "<esc>";
-            action = "[[<C-\><C-n>]]";
+            action = "<C-\\><C-n>";
             options = {
                 buffer = false;
             };
@@ -209,7 +179,7 @@ in
         {
             mode = "t";
             key = "<M-h>";
-            action = "[[<Cmd>wincmd h<CR>]]";
+            action = "<Cmd>wincmd h<CR>";
             options = {
                 buffer = false;
             };
@@ -217,7 +187,7 @@ in
         {
             mode = "t";
             key = "<M-j>";
-            action = "[[<Cmd>wincmd j<CR>]]";
+            action = "<Cmd>wincmd j<CR>";
             options = {
                 buffer = false;
             };
@@ -225,7 +195,7 @@ in
         {
             mode = "t";
             key = "<M-k>";
-            action = "[[<Cmd>wincmd k<CR>]]";
+            action = "<Cmd>wincmd k<CR>";
             options = {
                 buffer = false;
             };
@@ -233,7 +203,7 @@ in
         {
             mode = "t";
             key = "<M-l>";
-            action = "[[<Cmd>wincmd l<CR>]]";
+            action = "<Cmd>wincmd l<CR>";
             options = {
                 buffer = false;
             };

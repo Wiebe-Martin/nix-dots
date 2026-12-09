@@ -95,7 +95,7 @@
             key = "<leader>fc";
             action.__raw = ''
                 function()
-                    Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
+                    Snacks.picker.files({ cwd = vim.fn.expand("~/nix-dots/home/applications/nixvim") })
                 end
             '';
             options = {
@@ -297,17 +297,6 @@
             };
         }
         {
-            key = "<leader>sb";
-            action.__raw = ''
-                function()
-                    Snacks.picker.lines()
-                end
-            '';
-            options = {
-                desc = "Buffer Lines";
-            };
-        }
-        {
             key = "<leader>sc";
             action.__raw = ''
                 function()
@@ -437,17 +426,6 @@
             '';
             options = {
                 desc = "Man Pages";
-            };
-        }
-        {
-            key = "<leader>sp";
-            action.__raw = ''
-                function()
-                    Snacks.picker.lazy()
-                end
-            '';
-            options = {
-                desc = "Search for Plugin Spec";
             };
         }
         {

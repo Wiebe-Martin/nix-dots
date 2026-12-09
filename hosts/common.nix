@@ -33,6 +33,7 @@
     environment.pathsToLink = [
         "/share/applications"
         "/share/xdg-desktop-portal"
+        "/share/zsh"
     ];
 
     environment.systemPackages = with pkgs; [

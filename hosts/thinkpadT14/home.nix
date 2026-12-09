@@ -29,7 +29,10 @@
 
         ../../home/applications/codex/codex.nix
         ../../home/applications/opencode/opencode.nix
+        ../../home/applications/antigravity-cli/antigravity-cli.nix
+        ../../home/applications/t3code/t3code.nix
         ../../home/applications/btop/btop.nix
+        ../../home/applications/fastfetch/fastfetch.nix
         ../../home/applications/herdr/herdr.nix
 
         ../../home/applications/qutebrowser/qutebrowser.nix
@@ -39,39 +42,28 @@
     home.packages = with pkgs; [
         # fractal
         proton-vpn
-        fastfetch
         sqlit-tui
         xdg-utils
         yaru-theme
-        adw-gtk3
         jdk
         ffmpeg
-        rclone
 
         freerdp
         rpi-imager
         spotify
         osu-lazer-bin
         ripes
-        t3code
         antigravity-ide
         chatgpt
 
-        antigravity-cli
-        antigravity-acp
         lazygit
         lazydocker
 
         libxau
-        brightnessctl
 
         pnpm_12
         nodejs_26
     ];
-
-    home.sessionVariables = {
-        TERMINAL = "kitty";
-    };
 
     home.pointerCursor.enable = true;
 }

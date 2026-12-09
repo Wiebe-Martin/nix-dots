@@ -14,14 +14,7 @@
 
     home.packages = with pkgs; [
         ripgrep
-
-        ghostscript
-
-        stylua
-        black
-        prettier
-        shfmt
-        clang-tools
         nixfmt
+        jq
     ];
 }
