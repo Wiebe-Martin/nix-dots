@@ -30,7 +30,6 @@
 
         ../../home/applications/opencode/opencode.nix
         ../../home/applications/codex/codex.nix
-        ../../home/applications/hermes-agent/hermes-agent.nix
         ../../home/applications/btop/btop.nix
         ../../home/applications/herdr/herdr.nix
 
