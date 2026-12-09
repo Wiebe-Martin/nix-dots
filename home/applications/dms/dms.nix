@@ -12,6 +12,10 @@
         inputs.dms-plugin-registry.homeModules.default
     ];
 
+    home.packages = with pkgs; [
+        dux-calendar
+    ];
+
     home.sessionVariables = {
         DESKTOP_SHELL_COMMAND = "dms run";
         APP_LAUNCHER = "dms ipc call spotlight toggle";
