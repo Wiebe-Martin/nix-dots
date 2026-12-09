@@ -53,7 +53,7 @@
         spotify
         osu-lazer-bin
         ripes
-        antigravity-ide
+        antigravity-hub
         chatgpt
 
         lazygit
