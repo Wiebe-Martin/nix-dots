@@ -34,6 +34,8 @@
             url = "github:nix-community/NixOS-WSL/main";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        # Keep upstream nixpkgs pin for uv2nix and pythonLock.nix compatibility.
+        hermes-agent.url = "github:NousResearch/hermes-agent";
     };
     outputs =
         inputs@{
