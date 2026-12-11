@@ -63,23 +63,6 @@
 
     nixpkgs.config.allowUnfree = true;
 
-    # shortcut: nixpkgs quotes the zlib path literally; remove once its Flutter wrapper is fixed.
-    nixpkgs.overlays = [
-        (_: prev: {
-            localsend = prev.symlinkJoin {
-                name = prev.localsend.name;
-                inherit (prev.localsend) meta;
-                paths = [ prev.localsend ];
-                postBuild = ''
-                    cp --remove-destination ${prev.localsend}/bin/localsend_app "$out/bin/localsend_app"
-                    substituteInPlace "$out/bin/localsend_app" \
-                        --replace-fail '"${prev.lib.makeLibraryPath prev.localsend.runtimeDependencies}"' '${prev.lib.makeLibraryPath prev.localsend.runtimeDependencies}' \
-                        --replace-fail '$out/app/localsend/lib' '${prev.localsend}/app/localsend/lib'
-                '';
-            };
-        })
-    ];
-
     security.polkit.enable = true;
 
     services.displayManager = {

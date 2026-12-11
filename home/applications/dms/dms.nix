@@ -50,6 +50,8 @@
 
             useAutoLocation = true;
 
+            calendarBackend = "dankcal";
+
             matugenTemplateGtk = false;
             matugenTemplateNiri = false;
             matugenTemplateHyprland = false;

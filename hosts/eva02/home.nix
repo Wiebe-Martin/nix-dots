@@ -65,6 +65,7 @@
         chatgpt
         antigravity-hub
         qbittorrent
+        whatsapp-electron
 
         pnpm_12
         nodejs_26
