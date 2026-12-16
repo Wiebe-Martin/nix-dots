@@ -45,6 +45,11 @@
         gzip
     ];
 
+    fonts.packages = with pkgs; [
+        noto-fonts-cjk-sans
+        noto-fonts-cjk-serif
+    ];
+
     hardware = {
         bluetooth = {
             enable = true;
