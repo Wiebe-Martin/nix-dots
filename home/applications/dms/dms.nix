@@ -23,6 +23,9 @@
         POWER_MENU = "dms ipc call powermenu toggle";
     };
 
+    # DMS reads the user avatar from accounts-daemon, which defaults to ~/.face.
+    home.file.".face".source = ./avatar.png;
+
     programs.dank-material-shell = {
         enable = true;
 
@@ -39,9 +42,6 @@
             fontWeight = 700;
             fontScale = 1;
 
-            launcherLogoMode = "os";
-            launcherLogoColorOverride = "primary";
-
             iconThemeDark = config.stylix.icons.dark;
             iconThemeLight = config.stylix.icons.light;
             iconThemePerMode = true;
@@ -49,6 +49,8 @@
             useAutoLocation = true;
 
             calendarBackend = "dankcal";
+
+            dmsWindowsFloatingSeeded = [ "hyprland" ];
 
             matugenTemplateGtk = false;
             matugenTemplateNiri = false;
@@ -76,7 +78,13 @@
 
             radiusStrength = 0;
 
-            animationDuration = 150;
+            dockConfigs = [
+                {
+                    id = "dock";
+                    name = "Dock";
+                    enabled = false;
+                }
+            ];
 
             barConfigs = [
                 {
@@ -92,7 +100,6 @@
                             showWorkspaceApps = true;
                             groupWorkspaceApps = false;
                         }
-                        "layout"
                         "focusedWindow"
                     ];
                     centerWidgets = [
@@ -106,14 +113,35 @@
                     ];
                     rightWidgets = [
                         "systemTray"
-                        "memUsage"
                     ]
                     ++ lib.optionals config.my.host.isLaptop [
-                        "battery"
                         "dankscale"
+                        {
+                            id = "battery";
+                            enabled = true;
+                            batteryStyle = "icon";
+                        }
                     ]
                     ++ [
                         "notificationButton"
+                        {
+                            id = "sysmon";
+                            enabled = true;
+                            metrics = [
+                                {
+                                    device = "cpu";
+                                    vals = [ "usage" ];
+                                    graph = false;
+                                    on = true;
+                                }
+                                {
+                                    device = "memory";
+                                    vals = [ "used" ];
+                                    graph = false;
+                                    on = true;
+                                }
+                            ];
+                        }
                         {
                             id = "controlCenterButton";
                             enabled = true;

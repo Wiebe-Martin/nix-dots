@@ -65,6 +65,8 @@
     networking.firewall.enable = true;
 
     services.earlyoom.enable = true;
+    # Required by DMS to load ~/.face as the user avatar via org.freedesktop.Accounts.
+    services.accounts-daemon.enable = true;
 
     nixpkgs.config.allowUnfree = true;
 
