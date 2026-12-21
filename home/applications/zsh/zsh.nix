@@ -12,7 +12,7 @@
     autosuggestion.enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
-    defaultKeymap = "emacs";
+    defaultKeymap = "viins";
 
     shellAliases = {
       cat = "bat";

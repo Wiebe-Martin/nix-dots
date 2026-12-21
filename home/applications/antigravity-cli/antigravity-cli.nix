@@ -19,6 +19,7 @@ in
     programs.antigravity-cli = {
         enable = true;
         mutableSettings = true;
+        settings.editorMode = "vim";
 
         skills = lib.genAttrs ponytailSkills (name: "${ponytail}/skills/${name}");
     };

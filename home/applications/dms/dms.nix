@@ -26,8 +26,6 @@
     programs.dank-material-shell = {
         enable = true;
 
-        enableSystemMonitoring = true;
-
         managePluginSettings = true;
 
         plugins = {
