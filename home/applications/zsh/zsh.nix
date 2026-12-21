@@ -81,8 +81,12 @@
       format = "$character$directory$git_branch$git_status";
 
       character = {
-        success_symbol = "[➜](bold green) ";
-        error_symbol = "[➜](bold red) ";
+        success_symbol = "[→](bold green) ";
+        error_symbol = "[→](bold red) ";
+        vimcmd_symbol = "[←](bold green) ";
+        vimcmd_visual_symbol = "[←](bold yellow) ";
+        vimcmd_replace_symbol = "[←](bold purple) ";
+        vimcmd_replace_one_symbol = "[←](bold purple) ";
       };
 
       directory = {
