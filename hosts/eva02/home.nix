@@ -32,6 +32,7 @@
         ../../home/applications/codex/codex.nix
         ../../home/applications/antigravity-cli/antigravity-cli.nix
         ../../home/applications/t3code/t3code.nix
+        ../../home/applications/playwright-cli/playwright-cli.nix
         ../../home/applications/btop/btop.nix
         ../../home/applications/fastfetch/fastfetch.nix
         ../../home/applications/herdr/herdr.nix

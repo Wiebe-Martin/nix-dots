@@ -20,6 +20,7 @@
         ../../home/applications/tmux-sessionizer/tmux-sessionizer.nix
 
         ../../home/applications/opencode/opencode.nix
+        ../../home/applications/playwright-cli/playwright-cli.nix
         ../../home/applications/btop/btop.nix
         ../../home/applications/fastfetch/fastfetch.nix
     ];
