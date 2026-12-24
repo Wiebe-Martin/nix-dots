@@ -20,6 +20,12 @@ in
         enable = true;
         mutableSettings = true;
         settings.editorMode = "vim";
+        # Bind-mount Nix paths read-only so sbox can re-exec agy and run NixOS binaries.
+        permissions.allow = [
+            "read_file(/nix/store)"
+            "read_file(/nix/var/nix/profiles)"
+            "read_file(/run/current-system)"
+        ];
 
         skills = lib.genAttrs ponytailSkills (name: "${ponytail}/skills/${name}");
     };

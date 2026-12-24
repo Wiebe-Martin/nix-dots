@@ -1,5 +1,15 @@
-{ pkgs, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 
+let
+    herdrPkg = config.programs.herdr.package;
+    herdrSkill = "${herdrPkg}/share/skills/herdr/herdr";
+    hasHerdrPkg = herdrPkg != null;
+in
 {
     home.packages = with pkgs; [
         jq
@@ -14,6 +24,8 @@
             theme = {
                 name = "terminal";
             };
+
+            ui.toast.delivery = "system";
 
             keys = {
                 prefix = "ctrl+space";
@@ -44,5 +56,26 @@
                 ];
             };
         };
+    };
+
+    programs.antigravity-cli.skills.herdr = lib.mkIf (
+        config.programs.antigravity-cli.enable && hasHerdrPkg
+    ) herdrSkill;
+
+    programs.codex.skills.herdr = lib.mkIf (config.programs.codex.enable && hasHerdrPkg) herdrSkill;
+
+    programs.opencode = lib.mkIf (config.programs.opencode.enable && hasHerdrPkg) {
+        cli.plugins = [ "./herdr-opencode" ];
+        skills.herdr = herdrSkill;
+    };
+
+    xdg.configFile = lib.mkIf (config.programs.opencode.enable && hasHerdrPkg) {
+        "opencode/plugins/herdr-agent-state.js".source =
+            "${herdrPkg}/share/herdr/integrations/opencode/herdr-agent-state.js";
+        "opencode/herdr-tui-session.js".source =
+            "${herdrPkg}/share/herdr/integrations/opencode/herdr-tui-session.js";
+        "opencode/herdr-opencode/tui.js".source = "${herdrPkg}/share/herdr/integrations/opencode/tui.js";
+        # Herdr 0.9.5 still checks tui.jsonc in `herdr integration status` alongside cli.json.
+        "opencode/tui.jsonc".text = builtins.toJSON { plugin = [ "./herdr-tui-session.js" ]; };
     };
 }
