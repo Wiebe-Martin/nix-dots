@@ -19,7 +19,10 @@ in
     programs.antigravity-cli = {
         enable = true;
         mutableSettings = true;
-        settings.editorMode = "vim";
+        settings = {
+            editorMode = "vim";
+            altScreenMode = "always";
+        };
         # Bind-mount Nix paths read-only so sbox can re-exec agy and run NixOS binaries.
         permissions.allow = [
             "read_file(/nix/store)"
