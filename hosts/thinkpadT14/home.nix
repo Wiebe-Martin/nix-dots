@@ -48,6 +48,7 @@
         yaru-theme
         jdk
         ffmpeg
+        google-cloud-sdk
 
         freerdp
         rpi-imager
