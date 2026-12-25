@@ -23,7 +23,6 @@
         POWER_MENU = "dms ipc call powermenu toggle";
     };
 
-    # DMS reads the user avatar from accounts-daemon, which defaults to ~/.face.
     home.file.".face".source = ./avatar.png;
 
     programs.dank-material-shell = {
@@ -36,6 +35,7 @@
             tlpControl.enable = config.my.host.isLaptop;
             tlpPowerProfile.enable = config.my.host.isLaptop;
             emojiLauncher.enable = true;
+            aiQuotas.enable = true;
         };
 
         settings = {
