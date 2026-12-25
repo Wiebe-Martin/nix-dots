@@ -7,8 +7,8 @@ Usage: herdr-sessionizer [--session NAME] [DIRECTORY]
 
 Pick an existing Herdr workspace or a directory with fzf. A directory
 reuses a workspace with a pane in that directory, or creates one there.
-Outside Herdr, attach after switching; if no server is running, start
-Herdr in the selected directory. Escape/Ctrl-C cancels the picker.
+Outside Herdr, start the server if needed and attach after switching.
+Escape/Ctrl-C cancels the picker without starting Herdr.
 
 Options:
   --session NAME  Target a named persistent Herdr session
@@ -64,7 +64,7 @@ while (($#)); do
     esac
 done
 
-for dependency in herdr jq; do
+for dependency in herdr jq setsid; do
     command -v "$dependency" >/dev/null || die "$dependency is required"
 done
 [[ -n "$directory" ]] || command -v fzf >/dev/null || die 'fzf is required'
@@ -95,19 +95,109 @@ fi
 max_depth="${HS_MAX_DEPTH:-${TS_MAX_DEPTH:-1}}"
 [[ "$max_depth" =~ ^[0-9]+$ ]] || die 'search depth must be a non-negative integer'
 
+parse_snapshot() {
+    jq -ce '.result.snapshot | select(
+        (.workspaces | type) == "array" and (.panes | type) == "array"
+    )'
+}
+
+read_saved_snapshot() {
+    local target_session session_dir session_file
+    target_session="${session:-${HERDR_SESSION:-default}}"
+    session_dir=$(herdr session list --json 2>/dev/null | jq -r --arg name "$target_session" '
+        first(.sessions[]? | select(.name == $name or ($name == "default" and .default == true)) | .session_dir) // empty
+    ') || return 0
+    session_file="$session_dir/session.json"
+    [[ -n "$session_dir" && -f "$session_file" ]] || return 0
+    # shortcut: parses Herdr v3 session.json offline so Escape cancels without booting a server;
+    # switch to a CLI query if Herdr adds one or changes session.json.
+    jq -ce --arg home "$HOME" '
+        select((.workspaces | type) == "array") |
+        (.active // -1) as $active |
+        ($home | sub("/+$"; "")) as $home_norm |
+        {
+            workspaces: [
+                .workspaces | to_entries[] |
+                select((.value.id | type) == "string" and (.value.id | length) > 0) |
+                .key as $idx | .value |
+                {
+                    workspace_id: .id,
+                    label: (
+                        if (.custom_name | type) == "string" and (.custom_name | length) > 0 then
+                            .custom_name
+                        elif (.worktree_space.is_linked_worktree == false) and
+                            (.worktree_space.label | type) == "string" and
+                            (.worktree_space.label | length) > 0 then
+                            .worktree_space.label
+                        else
+                            (
+                                .identity_cwd //
+                                ([.tabs[]? | select(type == "object") | .panes | select(type == "object") |
+                                    .[]? | .cwd? | select(type == "string")] | first) //
+                                ""
+                            ) as $cwd |
+                            if $cwd == "" then .id
+                            else
+                                ($cwd | sub("/+$"; "")) as $trimmed |
+                                if $trimmed == "" then "/"
+                                elif $home_norm != "" and $trimmed == $home_norm then "~"
+                                else ($trimmed | split("/") | last)
+                                end
+                            end
+                        end
+                    ),
+                    focused: ($idx == $active)
+                }
+            ],
+            panes: []
+        }
+    ' "$session_file" 2>/dev/null || true
+}
+
+start_server() {
+    local server_pid="" response i
+    setsid "${herdr_cmd[@]}" server </dev/null >/dev/null 2>&1 &
+    server_pid=$!
+    for ((i = 0; i < 100; i++)); do
+        if response=$("${herdr_cmd[@]}" api snapshot 2>"$temp_dir/error"); then
+            snapshot=$(parse_snapshot <<<"$response") || die 'unexpected Herdr snapshot response'
+            server_running=true
+            return 0
+        fi
+        if [[ -n "$server_pid" ]] && ! kill -0 "$server_pid" 2>/dev/null; then
+            if ! wait "$server_pid"; then
+                # Retry once in case another instance started concurrently.
+                if response=$("${herdr_cmd[@]}" api snapshot 2>"$temp_dir/error"); then
+                    snapshot=$(parse_snapshot <<<"$response") || die 'unexpected Herdr snapshot response'
+                    server_running=true
+                    return 0
+                fi
+                cat "$temp_dir/error" >&2
+                die 'could not start Herdr server'
+            fi
+            server_pid=""
+        fi
+        sleep 0.05
+    done
+    cat "$temp_dir/error" >&2
+    die 'timed out waiting for Herdr server'
+}
+
 temp_dir=$(mktemp -d)
 trap 'rm -rf -- "$temp_dir"' EXIT
 snapshot='{"workspaces":[],"panes":[]}'
 server_running=true
 if response=$("${herdr_cmd[@]}" api snapshot 2>"$temp_dir/error"); then
-    snapshot=$(jq -ce '.result.snapshot | select(
-        (.workspaces | type) == "array" and (.panes | type) == "array"
-    )' <<<"$response") || die 'unexpected Herdr snapshot response'
+    snapshot=$(parse_snapshot <<<"$response") || die 'unexpected Herdr snapshot response'
 else
     # Only a missing server permits a cold start. Preserve other API errors.
     if [[ "${HERDR_ENV:-}" != 1 ]] &&
         jq -e '.error.code == "server_not_running"' "$temp_dir/error" >/dev/null 2>&1; then
         server_running=false
+        if [[ -z "$directory" ]]; then
+            saved_snapshot=$(read_saved_snapshot)
+            [[ -z "$saved_snapshot" ]] || snapshot="$saved_snapshot"
+        fi
     else
         cat "$temp_dir/error" >&2
         die 'could not read Herdr workspaces'
@@ -165,6 +255,13 @@ if [[ -n "$directory" ]]; then
     [[ -d "$directory" ]] || die "not a directory: $directory"
     IFS= read -r -d '' directory < <(realpath -ze -- "$directory") ||
         die 'could not resolve directory'
+fi
+
+if [[ "$server_running" == false ]]; then
+    start_server
+fi
+
+if [[ -n "$directory" ]]; then
     # Workspace labels are not unique. Match physical directories instead.
     while IFS= read -r -d '' candidate_id && IFS= read -r -d '' candidate_cwd; do
         [[ -d "$candidate_cwd" ]] || continue
@@ -177,9 +274,7 @@ if [[ -n "$directory" ]]; then
         .workspace_id + "\u0000" + .cwd + "\u0000"' <<<"$snapshot")
 fi
 
-if [[ "$server_running" == false ]]; then
-    cd -- "$directory"
-elif [[ -n "$workspace_id" ]]; then
+if [[ -n "$workspace_id" ]]; then
     "${herdr_cmd[@]}" workspace focus "$workspace_id" >/dev/null
 else
     "${herdr_cmd[@]}" workspace create --cwd "$directory" \
