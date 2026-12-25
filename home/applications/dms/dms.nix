@@ -35,7 +35,23 @@
             tlpControl.enable = config.my.host.isLaptop;
             tlpPowerProfile.enable = config.my.host.isLaptop;
             emojiLauncher.enable = true;
-            aiQuotas.enable = true;
+            aiQuotas = {
+                enable = true;
+
+                settings = {
+                    claudeEnabled = false;
+                    codexEnabled = true;
+                    copilotEnabled = false;
+                    openCodeEnabled = false;
+                    zaiEnabled = false;
+                    kimiEnabled = false;
+                    deepSeekEnabled = false;
+                    openRouterEnabled = false;
+                    mistralEnabled = false;
+                    grokEnabled = false;
+                    antigravityEnabled = true;
+                };
+            };
         };
 
         settings = {
@@ -123,10 +139,13 @@
                         }
                     ]
                     ++ [
-                        "notificationButton"
+                        {
+                            id = "aiQuotas";
+                            enabled = true;
+                        }
                         {
                             id = "sysmon";
-                            enabled = true;
+                            enabled = false;
                             metrics = [
                                 {
                                     device = "cpu";
@@ -146,8 +165,9 @@
                             id = "controlCenterButton";
                             enabled = true;
                             showAudioPercent = true;
-                            showMicIcon = true;
+                            showMicIcon = false;
                         }
+                        "notificationButton"
                     ];
 
                     enabled = true;
