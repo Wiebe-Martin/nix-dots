@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
     ponytail = import ../../lib/ponytail.nix pkgs;
@@ -6,6 +6,15 @@ in
 {
     programs.codex = {
         enable = true;
+        package = pkgs.symlinkJoin {
+            inherit (pkgs.codex) pname version meta;
+            paths = [ pkgs.codex ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+                wrapProgram $out/bin/codex \
+                    --suffix PATH : ${lib.makeBinPath [ pkgs.python3 ]}
+            '';
+        };
 
         plugins = [
             ponytail

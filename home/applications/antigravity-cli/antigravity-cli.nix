@@ -18,6 +18,15 @@ in
 
     programs.antigravity-cli = {
         enable = true;
+        package = pkgs.symlinkJoin {
+            inherit (pkgs.antigravity-cli) pname version meta;
+            paths = [ pkgs.antigravity-cli ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+                wrapProgram $out/bin/agy \
+                    --suffix PATH : ${lib.makeBinPath [ pkgs.python3 ]}
+            '';
+        };
         mutableSettings = true;
         settings = {
             editorMode = "vim";
@@ -25,6 +34,10 @@ in
             agentMode = "auto";
             enableTerminalSandbox = true;
             toolPermission = "proceed-in-sandbox";
+            usageIndicators = [
+                "context"
+                "quota"
+            ];
         };
         permissions = {
             # Bind-mount Nix paths read-only so sbox can re-exec agy and run NixOS binaries.
