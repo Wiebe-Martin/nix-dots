@@ -9,7 +9,6 @@
 
         ../../modules/displaymanager/ly.nix
 
-        # ../../modules/system/grub.nix
         ../../modules/system/lanzaboote.nix
         ../../modules/system/locals.nix
 
@@ -54,20 +53,17 @@
         gnome.gnome-keyring.enable = true;
     };
 
-    virtualisation.docker.enable = true;
-
-    # Support standalone binaries downloaded by pnpm for project-pinned versions.
     programs.nix-ld.enable = true;
 
     programs.steam = {
         enable = true;
     };
     programs.gamemode.enable = true;
-    # programs = {
-    #     gamescope = {
-    #         enable = true;
-    #         # capSysNice = true;
-    #     };
-    #     steam.gamescopeSession.enable = true;
-    # };
+
+    programs.dux-calendar = {
+        enable = true;
+        systemd.enable = true;
+    };
+
+    virtualisation.docker.enable = true;
 }

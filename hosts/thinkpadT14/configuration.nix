@@ -34,6 +34,11 @@
         enable = true;
     };
 
+    programs.dux-calendar = {
+        enable = true;
+        systemd.enable = true;
+    };
+
     virtualisation.docker.enable = true;
 
     services = {
