@@ -54,6 +54,7 @@
         jdk
         ffmpeg
 
+        tor-browser
         heroic
         jellyfin-desktop
         spotify
